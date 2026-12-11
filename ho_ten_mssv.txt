@@ -1,29 +1,2 @@
 Họ tên: Dương Việt Nam
 MSSV: DTC235180127
-Lab 7 — CI Pipeline với Jenkins, Nexus và SonarQube
-Repository: https://github.com/mangnoud/devops-lab7-ci-demo
-
-Kết quả thực tế:
-- Job: DevOps-Lab7-CI-Pipeline; build #2: SUCCESS.
-- Sáu stage Checkout, Build, Test, SonarQube Analysis, Package, Publish to Nexus đều SUCCESS.
-- JUnit: 6/6 tests pass, 0 failed, 0 skipped.
-- Artifact Jenkins: ci-demo-1.0.0-SNAPSHOT.jar.
-- Artifact Nexus: com/devops/lab7/ci-demo/1.0.0-SNAPSHOT/ci-demo-1.0.0-20261211.142451-1.jar.
-- Đã tải và so sánh JAR từ Jenkins với Nexus; nội dung giống nhau.
-- SHA-256: bcce03e3887f7d257b8a5675fec655fb175266f522b98957c281532ebbfc8885.
-- Đã hoàn tất docker compose down sau khi chụp ảnh; không còn container lab7. Giữ named volumes để bảo toàn job và artifact.
-
-Cấu hình:
-- Jenkins: http://localhost:8085 (đổi cổng host để tránh trùng Lab 6).
-- Nexus OSS 3.70.5: http://localhost:8081; repository maven-snapshots.
-- SonarQube: http://localhost:9001; project devops-lab7.
-- Maven tool: M3, Maven 3.9.9. JDK trong Jenkins: JDK21.
-- Jenkins job dùng Pipeline script from SCM, branch main, Script Path: Jenkinsfile ở thư mục gốc.
-- Credentials IDs: sonarqube-token; nexus-credentials. Managed Maven settings ID: maven-settings-nexus.
-- Tài khoản, mật khẩu và token không nằm trong bài nộp. Khi cài trên máy mới, cấu hình các mục trên theo hướng dẫn lab.
-- Có thể chạy lại stack bằng docker compose up -d trong thư mục bài.
-- Webhook/Poll SCM là phần tùy chọn, chưa bật; build thực tế được kích hoạt qua Build Now.
-
-Ảnh minh chứng:
-- 01: đầu ra docker ps thật được hiển thị chỉ gồm lệnh/kết quả trên nền đen.
-- 02–08: ảnh chụp giao diện công cụ thật. 03 chụp phần Stage View của build #2 thành công; không sửa trạng thái stage.
