@@ -1,0 +1,48 @@
+name: lab7-ci
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: lab7-jenkins
+    ports:
+      - "127.0.0.1:8085:8080"
+      - "127.0.0.1:50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx1024m -Djenkins.install.runSetupWizard=false"
+    restart: unless-stopped
+    networks: [ci-network]
+  nexus:
+    image: sonatype/nexus3:latest
+    container_name: lab7-nexus
+    ports:
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - nexus_data:/nexus-data
+    environment:
+      INSTALL4J_ADD_VM_PARAMS: "-Xms512m -Xmx1024m -XX:MaxDirectMemorySize=512m"
+    restart: unless-stopped
+    networks: [ci-network]
+  sonarqube:
+    image: sonarqube:lts-community
+    container_name: lab7-sonarqube
+    ports:
+      - "127.0.0.1:9001:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_logs:/opt/sonarqube/logs
+      - sonarqube_extensions:/opt/sonarqube/extensions
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    restart: unless-stopped
+    networks: [ci-network]
+volumes:
+  jenkins_home:
+  nexus_data:
+  sonarqube_data:
+  sonarqube_logs:
+  sonarqube_extensions:
+networks:
+  ci-network:
+    driver: bridge
