@@ -13,13 +13,13 @@ services:
     restart: unless-stopped
     networks: [ci-network]
   nexus:
-    image: sonatype/nexus3:latest
+    image: sonatype/nexus3:3.70.5
     container_name: lab7-nexus
     ports:
       - "127.0.0.1:8081:8081"
       - "127.0.0.1:8082:8082"
     volumes:
-      - nexus_data:/nexus-data
+      - nexus_oss_data:/nexus-data
     environment:
       INSTALL4J_ADD_VM_PARAMS: "-Xms512m -Xmx1024m -XX:MaxDirectMemorySize=512m"
     restart: unless-stopped
@@ -39,7 +39,7 @@ services:
     networks: [ci-network]
 volumes:
   jenkins_home:
-  nexus_data:
+  nexus_oss_data:
   sonarqube_data:
   sonarqube_logs:
   sonarqube_extensions:
